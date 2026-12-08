@@ -51,7 +51,8 @@ GRANT ALTER ANY EXTERNAL MIRROR TO [sp-zeroetl-mirroring];
 GRANT VIEW DATABASE PERFORMANCE STATE TO [sp-zeroetl-mirroring];
 GRANT VIEW DATABASE SECURITY STATE TO [sp-zeroetl-mirroring];
 
-SELECT * FROM sys.database_permissions WHERE grantee_principal_id = USER_ID('sp-zeroetl-mirroring');
+SELECT * FROM sys.database_permissions 
+WHERE grantee_principal_id = USER_ID('sp-zeroetl-mirroring');
 
 
 
@@ -94,8 +95,7 @@ SELECT * FROM sys.database_permissions WHERE grantee_principal_id = USER_ID('fab
 	3. Konfiguracja Mirroring w Fabric
 */
 
-
-
+SELECT * FROM SalesLT.Product
 
 /*
 	4. Wymagania i ograniczenia
@@ -120,7 +120,6 @@ WHERE ut.is_user_defined = 1
 ORDER BY s.name, t.name, c.column_id;
 
 
-SELECT *FROM SalesLT.Product
 
 
 /*
@@ -133,6 +132,7 @@ SELECT *FROM SalesLT.Product
 EXEC sys.sp_help_change_feed_table @source_schema='SalesLT', @source_name='Product';
 
 
+SELECT *FROM SalesLT.Product
 
 -- Pierwsza zmiana ceny
 UPDATE SalesLT.Product SET ListPrice = 1500 WHERE ProductID = 680;
@@ -215,10 +215,7 @@ DROP USER [sp-zeroetl-mirroring];
 DROP USER fabric_mirroring_user;
 GO
 
-
 EXEC sp_change_feed_disable_db
-
-
 
 -- master
 DROP LOGIN [sp-zeroetl-mirroring];
