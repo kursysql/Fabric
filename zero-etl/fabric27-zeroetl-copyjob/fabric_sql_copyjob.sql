@@ -152,7 +152,7 @@ ORDER BY SalesOrderID DESC;
 
 
 /*
-	4. Copy Job #3 - CDC + Merge (SCD Type 1)
+	4. Copy Job #2 - CDC + Merge (SCD Type 1)
 
 	cj_zeroetl_cdc
 
@@ -233,7 +233,7 @@ FROM SalesLT.Product WHERE ProductNumber LIKE N'ZEROETL-CJ-MERGE%';
 
 
 /*
-	5. Copy Job #2 - CDC + + Merge (SCD Type 2)
+	5. Copy Job #3 - CDC + + Merge (SCD Type 2)
 
 	5.1 Konfiguracja Copy Job - cj_zeroetl_cdc2
 	5.2 Pierwsze uruchomienie
@@ -324,6 +324,12 @@ DELETE FROM SalesLT.Product WHERE ProductNumber LIKE 'ZEROETL-CJ-SCD2_%'
 DECLARE @LastID int;
 SELECT @LastID = MAX(ProductID) FROM SalesLT.Product;
 DBCC CHECKIDENT ('SalesLT.Product', RESEED, @LastID);
+
+
+EXEC sys.sp_cdc_disable_table
+    @source_schema = N'SalesLT',
+    @source_name = N'Product',
+    @capture_instance = N'SalesLT_Product';
 
 
 

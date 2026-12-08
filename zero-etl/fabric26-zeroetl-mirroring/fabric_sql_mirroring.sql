@@ -215,7 +215,13 @@ DROP USER [sp-zeroetl-mirroring];
 DROP USER fabric_mirroring_user;
 GO
 
+
+EXEC sp_change_feed_disable_db
+
+
+
 -- master
 DROP LOGIN [sp-zeroetl-mirroring];
 DROP LOGIN fabric_mirroring_login;
 GO
+
