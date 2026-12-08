@@ -15,7 +15,7 @@ Odcinek 28. Jeden Pipeline, siedem tabel, trzy strategie zasilania: FULL, WATERM
 | Fabric SQL Database | `sql_zeroetl_control` |
 | Lakehouse z obsługą schematów | `lh_zeroetl_dest` |
 | Azure SQL connection | `conn_zeroetl_azuresql_pipeline` |
-| Fabric SQL connection | istniejące, np. `FabricSql libera` |
+| Fabric SQL connection |  |
 | Pipeline | `pl_zeroetl_ingest` |
 | Notebook | `nb_zeroetl_merge` |
 | Schemat docelowy | `pipeline` |
