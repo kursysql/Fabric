@@ -23,3 +23,6 @@ Materiały do serii **Fabric Zero-ETL** oraz sesji konferencyjnej *„Zero-ETL c
 Mirroring automatyzuje replikację, Copy Job upraszcza kopiowanie pełne i przyrostowe, a Pipelines pozwalają samodzielnie sterować logiką zasilania, synchronizacją i monitoringiem.
 
 **Zero-ETL czy tylko mniej ETL? Movement ≠ Data Engineering.**
+
+
+![Fabric Zero-ETL](zeroetl-porownanie.png)
